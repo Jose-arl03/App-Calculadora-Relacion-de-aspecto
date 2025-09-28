@@ -1,0 +1,207 @@
+%%
+% La siguiente plantilla esta basada en el siguiente enlace:
+% http://academic.reed.edu/physics/courses/Physics332.s08/reports.html
+% La plantilla original puede descargarse de ese sitio
+% Se dejo parte del texto original en inglés para ilustar el uso de la plantilla
+% Se hicieron algunas modificaciones para ajustar el idioma y otros detalles para completar un reporte técnico breve pero muy puntual
+% Enlace a la documentación del tipo de documento base (revtex4)
+% http://mirror.hmc.edu/ctan/macros/latex/contrib/revtex/doc/latex/revtex/source/revtex4-1.pdf
+%
+% En algunas distribuciones es necesario instalar el paquete texlive-publishers
+%
+%\documentclass[letterpaper,aps,twocolumn,pre,nofootinbib]{revtex4}
+%\documentclass[twocolumn]{article}
+\documentclass[conference]{IEEEtran}
+
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+%\usepackage{bbm}
+\usepackage[utf8]{inputenc} % Caracteres en Español (Acentos, ñs)
+\usepackage{url} % ACENTOS
+\usepackage{hyperref} % Referencias
+\usepackage{subfig}
+\usepackage{lipsum}
+\usepackage{balance}
+\usepackage{float}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PARCHE PARA ELIMINAR LA FECHA DEL DOCUMENTO
+% 
+\usepackage{etoolbox}
+\makeatletter
+% \frontmatter@RRAP@format is responsible for the parentheses
+\patchcmd{\frontmatter@RRAP@format}{(}{}{}{}
+\patchcmd{\frontmatter@RRAP@format}{)}{}{}{}
+%\renewcommand\Dated@name{}
+\makeatother	
+% FIN DEL PARCHE
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PARCHE PARA PERMIRIR UTILIZAR BIBLATEX EN ESTA PANTLLA
+%\PassOptionsToPackage{square,numbers}{natbib}
+%\RequirePackage{natbib}  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[backend=bibtex,sorting=none]{biblatex}
+% Estas lineas permiten romper los hipervinculos muy largos !!!!
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\addbibresource{references.bib}
+
+% Actualiza en automático la fecha de las citas de internet a la fecha de la compilación del documento
+\usepackage{datetime}
+\newdateformat{specialdate}{\twodigit{\THEDAY}-\twodigit{\THEMONTH}-\THEYEAR}
+\date{\specialdate\today}
+
+% la sentencia \burl en las citas... 
+\usepackage[hyphenbreaks]{breakurl}
+
+\renewcommand\spanishtablename{Tabla}
+\renewcommand\spanishfigurename{Figura}
+
+%\usepackage{datetime}
+%\newdateformat{specialdate}{\twodigit{\THEDAY}-\twodigit{\THEMONTH}-\THEYEAR}
+%\newdateformat{specialdate}{\twodigit{\THEDAY}-\THEYEAR}
+%\date{\specialdate\today}
+
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Definitions
+%
+%
+% Define your special symbols here
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% use to set width of figures
+\newcommand{\breite}{0.9} %  for twocolumn
+\newcommand{\RelacionFiguradoscolumnas}{0.9}
+\newcommand{\RelacionFiguradoscolumnasPuntoCinco}{0.45}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Definitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%Title of paper
+\title{Proyecto individual de unidad 1 \\  
+Aspect Ratio Calculator}
+
+% Trabajo Individual
+\author{
+    \IEEEauthorblockN{
+    Jose Manuel Alonso Cepeda \IEEEauthorrefmark{1}}\\
+    \IEEEauthorblockA{\IEEEauthorrefmark{1}Ingeniería en Tecnologías de la Información\\
+    Universidad Politécnica de Victoria}
+}
+
+
+%\date{}
+
+\maketitle
+
+\begin{abstract}
+Este documento presenta la aplicación móvil \textit{Aspect Ratio Calculator}, desarrollada en Kotlin con Jetpack Compose. La app permite calcular la relación de aspecto entre ancho y alto, o bien deducir una dimensión manteniendo la proporción original.
+
+El usuario puede ingresar valores para obtener el ancho, la altura o comparar dos resoluciones distintas. La aplicación muestra resultados como el aspecto decimal, el equivalente entero, una relación estándar aproximada y la diagonal calculada. Es una herramienta útil para diseño visual, multimedia y desarrollo de interfaces.
+\end{abstract}
+
+
+\section{Introducción}
+
+El cálculo de proporciones de aspecto es fundamental en diversas áreas como el diseño gráfico, la edición de video, el desarrollo web y la creación de interfaces visuales. Mantener una relación constante entre el ancho y la altura de un elemento asegura una presentación coherente en distintos dispositivos o contextos.
+
+\textit{Aspect Ratio Calculator} es una aplicación móvil desarrollada en Kotlin utilizando el framework Jetpack Compose. Su objetivo principal es permitir al usuario calcular relaciones de aspecto, determinar dimensiones faltantes o comparar resoluciones, de manera sencilla y visualmente intuitiva. 
+
+La interfaz de la aplicación está organizada en diferentes secciones que responden a casos comunes de uso. A través de entradas numéricas, el usuario puede realizar cálculos rápidos y obtener resultados como el aspecto en formato decimal, su aproximación entera, la relación estándar más cercana y la diagonal total. Esto convierte a la aplicación en una herramienta práctica tanto para estudiantes como para profesionales del área tecnológica y visual.
+
+
+
+\section{Desarrollo Experimental}
+
+La aplicación \textit{Aspect Ratio Calculator} se implementó en Kotlin con Jetpack Compose, aprovechando la creación de interfaces declarativas y responsivas \cite{Smyth2024Compose17}. Para estructurar el proyecto se siguieron los ejemplos de \textit{Jetpack Compose 1.4 Essentials} \cite{Smyth2023Compose14} y \textit{Elements of Android Jetpack} \cite{Murphy2021Jetpack}, facilitando la organización del código y el uso de componentes modernos. El estudio de Kotlin mediante \textit{Learn Kotlin for Android Development} aportó prácticas de manejo de null safety y funciones extendidas que mejoraron la calidad del código \cite{Spath2019Kotlin}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{assets/FD.png}
+    \caption{Diagrama de flujo general de \textit{Aspect Ratio Calculator}.}
+    \label{fig:diagrama-flujo}
+\end{figure}
+
+
+En la Figura~\ref{fig:diagrama-flujo} se observa el flujo de interacción: desde \texttt{MainActivity}, que configura el tema y llama a \texttt{AspectRatioCalculatorApp}, hasta el proceso de selección del tipo de cálculo, ingreso de datos, ejecución de cálculos y presentación de resultados en pantalla. Se verificó el correcto funcionamiento en distintos emuladores y dispositivos reales (resoluciones 720×1280, 1080×2340, 1440×2960), asegurando consistencia en la UI y precisión en los resultados.
+
+Durante el desarrollo, los cursos en línea guiaron la implementación de la UI y la lógica interna. El tutorial \textit{Curso de Android Nativo con Kotlin y Jetpack Compose} mostró cómo gestionar estados y layouts básicos \cite{curso-android-kotlin-jetpack-compose}, mientras que \textit{JETPACK COMPOSE: Curso ANDROID KOTLIN desde CERO} profundizó en animaciones y eventos \cite{curso-jetpack-compose-desde-cero}. Para ampliar la perspectiva, se revisó \textit{Cómo CREAR una App de escritorio con Kotlin y Compose}, evidenciando que la filosofía de Compose es aplicable tanto en móvil como en escritorio \cite{crear-app-escritorio-kotlin-compose}. El curso en Udemy “Desarrollo de apps para Android con Jetpack Compose y Kotlin” proporcionó patrones arquitectónicos MVVM y manejo de ViewModels \cite{desarrollo-apps-android-jetpack-compose-kotlin}, mientras que “ANDROID – Jetpack Compose y Kotlin [2025] – Apps Desde Cero” actualizó las prácticas recomendadas para 2025 \cite{android-jetpack-compose-kotlin-2025}. Además, se consultó \textit{Jetpack Compose Essentials (2022)} para validar temas de compatibilidad con distintos dispositivos y modos de tema \cite{Smyth2022ComposeEssentials}.
+
+La interfaz consta de un encabezado, un menú desplegable para escoger entre cuatro modos de cálculo (Aspect Ratio, Width, Height y Resize/Compare), formularios de entrada con validaciones numéricas y tablas de resultados que muestran relación decimal, entera, estándar más cercana y diagonal (calculada con $\sqrt{w^2 + h^2}$). Cada botón \textit{Calculate} valida datos antes de invocar las funciones auxiliares (\texttt{findGCD}, \texttt{findNearestStandardRatio}, \texttt{getUnitAbbreviation}). El botón \textit{Clear} restablece los campos vacíos y oculta resultados.
+
+\section{Resultados}
+
+En la imagen \ref{fig:captura1} se muestra la interfaz de usuario inicial. Se tomó en cuenta el mismo estilo que el docente nos envió como referencia. En este ejemplo, se ingresaron los valores \texttt{Width = 720} y \texttt{Height = 1280}, en la unidad de píxeles. Además, contiene dos botones en la parte inferior: uno para limpiar los valores ingresados y otro para calcularlos. Al presionar ``Calculate'', se mostrará el \emph{aspect ratio} y algunas características del display, como la relación estándar más cercana y la longitud de la diagonal del dispositivo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img1.png}
+    \caption{Captura de pantalla inicial de \textit{Aspect Ratio Calculator} (Width = 720, Height = 1280, unidad: píxeles).}
+    \label{fig:captura1}
+\end{figure}
+
+
+
+En algunos dispositivos pequeños o en pantallas con tamaño de letra grande, la tabla de resultados seguirá viéndose completa; solo será necesario desplazarla hacia arriba o hacia abajo para visualizar todas las filas.
+
+\bigskip
+
+En la imagen \ref{fig:captura2} se muestra cómo se puede cambiar entre los distintos modos de cálculo. El usuario puede elegir entre \emph{Aspect Ratio}, \emph{Width}, \emph{Height} o \emph{Resize/Compare}. Al seleccionar otra opción del menú desplegable, se mantienen los mismos botones y el formato de la tabla, solo cambian las etiquetas y los campos de entrada correspondientes a cada modo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img4.png}
+    \caption{Cambio entre los modos de calculadora: \emph{Aspect Ratio}, \emph{Width}, \emph{Height} y \emph{Resize/Compare}.}
+    \label{fig:captura2}
+\end{figure}
+
+\bigskip
+
+En la última captura \ref{fig:captura3} podemos ver que también existe la opción de cambiar la unidad de medida para los cálculos: \emph{pixels (px)}, \emph{inches (in)}, \emph{centimeters (cm)} y \emph{millimeters (mm)}. Al seleccionar una unidad diferente, los resultados (por ejemplo, la diagonal) se muestran con la abreviatura correspondiente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img2.png}
+    \caption{Selección de unidad de medida: píxeles, pulgadas, centímetros o milímetros.}
+    \label{fig:captura3}
+\end{figure}
+
+
+
+
+
+
+\newpage
+%Si el usuario selecciona la opción de \textit{}
+
+\section{Conclusión}
+
+El desarrollo de \textit{Aspect Ratio Calculator} cumplió el objetivo de ofrecer una herramienta móvil sencilla y precisa para calcular relaciones de aspecto, redimensionar pantallas y comparar resoluciones. Al implementarse íntegramente en Kotlin con Jetpack Compose, el proyecto demostró las ventajas de un enfoque declarativo: menor complejidad en la interfaz, actualización automática del estado y compatibilidad inmediata con modo claro-oscuro y distintos tamaños de dispositivo.
+
+La lógica matemática (cálculo del \emph{aspect ratio}, búsqueda de la relación estándar más cercana, obtención de la diagonal y validaciones) se encapsuló en funciones reutilizables, mientras que la UI se organizó en componentes independientes (\texttt{AspectRatioCalculatorApp}, \texttt{WidthCalculatorContent}, \texttt{HeightCalculatorContent}, \texttt{ResizeCompareCalculatorContent}). Esto permitió un flujo de trabajo modular y facilitó las pruebas en varios emuladores y dispositivos físicos, garantizando consistencia visual y exactitud numérica.
+
+Los resultados muestran que la aplicación es robusta y práctica para estudiantes, diseñadores y desarrolladores que necesiten preservar proporciones en proyectos de video, gráficos o interfaces. La inclusión de múltiples unidades (px, in, cm, mm) amplía su aplicabilidad internacional y la tabla desplazable asegura la legibilidad incluso en pantallas pequeñas o con configuraciones de accesibilidad.
+
+Quedan abiertas varias oportunidades de mejora: agregar un historial de cálculos, permitir la exportación de resultados a formatos CSV / PDF, integrar una base de datos de resoluciones comunes de dispositivos y añadir soporte para temas personalizados. No obstante, la versión actual ya constituye una solución fiable, ligera y escalable, lista para ser publicada en entornos de producción o empleada como base para aplicaciones más complejas relacionadas con el manejo de imágenes y video.
+
+
+
+
+\addcontentsline{toc}{section}{Referencias} 
+
+\printbibliography
+
+\end{document}
